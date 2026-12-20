@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b25">
+  <meta name="description" content="Une belle surprise pour célébrer la nouvelle année !">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Une surprise pour toi 🎆">
+  <meta property="og:description" content="Découvre tes vœux personnalisés pour la nouvelle année !">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1467810563316-b5476525c0f9?w=1200">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎆</text></svg>">
+
+  <title>Une surprise pour toi 🎆</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===== ÉCRAN D'INTRO (12 s, non passable) ===== -->
+  <div id="intro" class="intro">
+    <canvas id="introCanvas"></canvas>
+    <div class="intro-content">
+      <div class="intro-emoji">🎆</div>
+      <h1 class="intro-title">Une surprise<br>pour toi…</h1>
+      <p class="intro-sub">Prépare-toi ✨</p>
+
+      <!-- ✅ NOUVEAU : bouton pour lancer la musique pendant le chargement -->
+      <button id="startMusicBtn" class="music-start-btn">🎵 Activer la musique</button>
+
+
+      <div class="intro-loader">
+        <div class="intro-loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="neige"></canvas>
+  <div class="stars"></div>
+  <div id="confetti-container"></div>
+
+  <main class="container">
+
+    <div class="badge">✨ ÉDITION SPÉCIALE NOUVEL AN ✨</div>
+
+    <!-- ===== ÉCRAN 1 : ACCUEIL ===== -->
+    <section id="welcome" class="screen">
+      <div class="firework-anim" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <h1>Une nouvelle année,<br>une belle surprise !</h1>
+
+      <div class="countdown">
+        <p class="countdown-label">Plus que</p>
+        <div class="countdown-timer">
+          <div class="countdown-unit"><span id="cdDays">0</span><small>jours</small></div>
+          <div class="countdown-unit"><span id="cdHours">0</span><small>heures</small></div>
+          <div class="countdown-unit"><span id="cdMinutes">0</span><small>min</small></div>
+          <div class="countdown-unit"><span id="cdSeconds">0</span><small>sec</small></div>
+        </div>
+        <p class="countdown-label">avant la nouvelle année 🎉</p>
+      </div>
+
+      <p class="subtitle">
+        Personnalise tes vœux pour une personne ou un groupe, avec ton propre message si tu le souhaites.
+      </p>
+
+      <button id="startBtn" class="main-button">
+        ✨ Envoyer des vœux
+      </button>
+    </section>
+
+    <!-- ===== ÉCRAN 2 : DESTINATAIRE ===== -->
+    <section id="recipientScreen" class="screen hidden">
+      <div class="firework-anim small" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+
+      <h1>À qui veux-tu<br>envoyer des vœux ?</h1>
+
+      <p class="subtitle">
+        Indique le prénom et nom de la personne,
+        ou le nom d'un groupe.
+      </p>
+
+      <form id="recipientForm" novalidate>
+
+        <div class="toggle-type">
+          <button type="button" id="typePerson" class="type-btn active">👤 Une personne</button>
+          <button type="button" id="typeGroup" class="type-btn">👥 Un groupe</button>
+        </div>
+
+        <div id="personFields">
+          <label for="destPrenom">Prénom du destinataire</label>
+          <input type="text" id="destPrenom" placeholder="Ex : Mathilde" maxlength="40">
+          <p class="field-error" id="errDestPrenom"></p>
+
+          <label for="destNom">Nom du destinataire</label>
+          <input type="text" id="destNom" placeholder="Ex : Dupont" maxlength="40">
+          <p class="field-error" id="errDestNom"></p>
+        </div>
+
+        <div id="groupFields" class="hidden">
+          <label for="destGroupe">Nom du groupe</label>
+          <input type="text" id="destGroupe" placeholder="Ex : La famille Martin" maxlength="60">
+          <p class="field-error" id="errDestGroupe"></p>
+        </div>
+
+        <div class="custom-message-option">
+          <label class="custom-message-toggle" for="useCustomMessage">
+            <input type="checkbox" id="useCustomMessage">
+            ✍️ Je veux rédiger mes propres vœux
+          </label>
+          <div id="customMessageFields" class="hidden">
+            <label for="customMessage">Ton message personnalisé</label>
+            <textarea id="customMessage" rows="5" maxlength="500" placeholder="Écris ici le message que tu souhaites envoyer…"></textarea>
+            <p class="field-hint">500 caractères maximum. Ton message sera visible dans le lien partagé.</p>
+            <p class="field-error" id="errCustomMessage"></p>
+          </div>
+        </div>
+
+        <button type="submit" class="main-button">
+          🎉 Voir les vœux
+        </button>
+
+        <button type="button" id="backToWelcome" class="text-button">
+          ← Retour
+        </button>
+
+      </form>
+    </section>
+
+    <!-- ===== ÉCRAN 3 : VŒUX ===== -->
+    <section id="greeting" class="screen hidden">
+      <div class="firework-anim" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <p class="small-title">UN MESSAGE SPÉCIAL POUR</p>
+      <h1 id="recipientName">Toi !</h1>
+
+      <div class="year" id="yearDisplay">2027</div>
+
+      <h2>Bonne et heureuse année !</h2>
+
+      <p class="message" id="messageText"></p>
+
+      <p class="signature" id="signatureText">Avec tous mes meilleurs vœux ❤️</p>
+
+      <div class="actions">
+        <button id="shareVoeux" class="main-button">
+          🔗 Partager ces vœux
+        </button>
+
+        <button id="copyLink" class="secondary-button">
+          📋 Copier le lien
+        </button>
+
+        <button id="restart" class="text-button">
+          Recommencer
+        </button>
+      </div>
+    </section>
+
+    <footer>
+      <p>Fait avec ❤️ pour célébrer la nouvelle année.</p>
+    </footer>
+
+  </main>
+
+  <!-- Musique de fond (démarre APRÈS l'intro) -->
+  <audio id="bgMusic" loop preload="none">
+    <source src="musique.mp3" type="audio/mpeg">
+  </audio>
+  <button id="muteBtn" class="mute-btn" aria-label="Couper le son">🔊</button>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
